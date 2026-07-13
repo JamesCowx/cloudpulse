@@ -1,0 +1,2 @@
+﻿export interface ChartConfig { title: string; metric: string; type: 'line' | 'bar' | 'area' | 'gauge'; aggregation: 'avg' | 'sum' | 'max' | 'min'; interval: string; }
+export function generateDashboardJSON(configs: ChartConfig[]): string { return JSON.stringify({ version: 1, panels: configs.map((c, i) => ({ id: i, title: c.title, targets: [{ expr: c.metric }], type: c.type, gridPos: { h: 8, w: 12, x: (i % 2) * 12, y: Math.floor(i / 2) * 8 } })) }, null, 2); }
